@@ -22,9 +22,9 @@ function summary(match) {
   };
 }
 
-export function matchRoutes(matches) {
-    const router = Router();
-    
+export function matchRoutes({ matches, guards }) {
+  const router = Router();
+
   router.param("id", (req, res, next, id) => {
     req.match = matches.find((match) => match.matchId === id);
     if (!req.match) return res.status(404).json({ error: "Match not found" });
@@ -51,6 +51,16 @@ export function matchRoutes(matches) {
       .lean();
     res.json({ balls });
   });
+    
+      router.post(
+        "/:id/simulate",
+        guards.requireUser,
+        guards.requireAdmin,
+        async (req, res) => {
+          const ball = await req.match.deliver();
+          res.status(201).json({ ball });
+        },
+      );
 
   return router;
 }

@@ -2,9 +2,11 @@ import express from "express";
 import { errorHandler, notFound } from "./middleware/errors.js";
 import { authRoutes } from "./modules/auth/auth.routes.js";
 import { matchRoutes } from "./modules/matches/matches.routes.js";
+import { createGuards } from "./middleware/auth.js";
 
 export function createApp({ matches = [], jwtSecret } = {}) {
   const app = express();
+  const guards = createGuards(jwtSecret);
 
   app.disable("x-powered-by");
   app.use(express.json({ limit: "10kb" }));
@@ -14,7 +16,7 @@ export function createApp({ matches = [], jwtSecret } = {}) {
   });
 
   app.use("/api/auth", authRoutes({ jwtSecret }));
-  app.use("/api/matches", matchRoutes(matches));
+  app.use("/api/matches", matchRoutes({ matches, guards }));
   app.use(notFound);
   app.use(errorHandler);
 
