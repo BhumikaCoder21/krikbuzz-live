@@ -1,7 +1,8 @@
 import express from "express";
 import { errorHandler, notFound } from "./middleware/errors.js";
+import { matchRoutes } from "./modules/matches/matches.routes.js";
 
-export function createApp() {
+export function createApp({ matches = [] } = {})  {
   const app = express();
 
   app.disable("x-powered-by");
@@ -11,6 +12,7 @@ export function createApp() {
     res.json({ status: "ok" });
   });
 
+  app.use("/api/matches", matchRoutes(matches));
   app.use(notFound);
   app.use(errorHandler);
 

@@ -17,12 +17,13 @@ const demoMatch = new MatchRunner({
 });
 await demoMatch.start();
 
-const server = createServer(createApp());
+const server = createServer(createApp({ matches: [demoMatch] }));
+
 server.listen(config.port, () => {
   console.log(`Server running on http://localhost:${config.port}`);
 });
 
-// Render sends SIGTERM before replacing the server: finish the current ball first.
+
 process.on("SIGTERM", async () => {
   await demoMatch.stop();
   process.exit(0);
