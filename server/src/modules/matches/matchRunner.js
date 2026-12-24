@@ -16,7 +16,7 @@ export class MatchRunner {
   }
 
   async start() {
-    await Ball.init(); 
+    await Ball.init();
     await this.restore();
     this.scheduleNext(0);
   }
@@ -43,6 +43,12 @@ export class MatchRunner {
     console.log(
       `Match "${matchId}" ready: run ${this.run}, last seq ${this.lastSeq}`,
     );
+  }
+
+  ballsSince(seq) {
+    return Ball.find({ matchId: this.matchId, seq: { $gt: seq } }, { _id: 0 })
+      .sort({ seq: 1 })
+      .lean();
   }
 
   deliver() {
@@ -86,12 +92,7 @@ export class MatchRunner {
   }
 
   async catchUp() {
-    const missed = await Ball.find(
-      { matchId: this.matchId, seq: { $gt: this.lastSeq } },
-      { _id: 0 },
-    )
-      .sort({ seq: 1 })
-      .lean();
+    const missed = await this.ballsSince(this.lastSeq);
     await this.restore();
     missed.forEach((ball) => this.onBall(ball));
     return missed.at(-1);
