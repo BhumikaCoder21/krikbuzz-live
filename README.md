@@ -5,8 +5,8 @@ A real-time cricket match centre with live scores, predictions, fan chat and AI.
 | Feature | Status |
 |---|---|
 | M1 Auth and roles | Planned |
-| M2 Live feed | Planned |
-| M3 Realtime | Planned |
+| M2 Live feed | Working on live link |
+| M3 Realtime | Working on live link |
 | M4 Predictions | Planned |
 | M5 Fan chat | Planned |
 | M6 AI | Planned |

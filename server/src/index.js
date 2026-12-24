@@ -13,7 +13,9 @@ const demoMatch = new MatchRunner({
 });
 const matches = [demoMatch];
 
-const server = createServer(createApp({ matches }));
+const server = createServer(
+  createApp({ matches, jwtSecret: config.jwtSecret }),
+);
 const hub = createHub({ server, matches });
 
 await demoMatch.start();

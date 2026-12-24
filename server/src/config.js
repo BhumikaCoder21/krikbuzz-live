@@ -7,4 +7,5 @@ function required(name) {
 export const config = {
   port: Number(process.env.PORT) || 4000,
   mongoUri: required("MONGODB_URI"),
+  jwtSecret: required("JWT_SECRET"),
 };
