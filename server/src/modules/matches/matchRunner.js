@@ -45,6 +45,16 @@ export class MatchRunner {
     );
   }
 
+  
+  get currentRun() {
+    return this.state.status === "complete" ? this.run + 1 : this.run;
+  }
+
+  get currentState() {
+    if (this.state.status !== "complete") return this.state;
+    return createMatch(teamsForRun(this.currentRun));
+  }
+
   ballsSince(seq) {
     return Ball.find({ matchId: this.matchId, seq: { $gt: seq } }, { _id: 0 })
       .sort({ seq: 1 })

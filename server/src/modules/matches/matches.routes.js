@@ -1,6 +1,8 @@
 import { Router } from "express";
 import { formatOvers, runRate } from "../../engine/scorecard.js";
 import { Ball } from "./ball.model.js";
+import { nextOpenOver } from "../../engine/predictions.js";
+import { predictionRoutes } from "../predictions/predictions.routes.js";
 
 function summary(match) {
   const { state } = match;
@@ -19,6 +21,7 @@ function summary(match) {
     runRate: runRate(innings.runs, innings.legalBalls),
     target: state.target,
     result: state.result,
+    nextOver: nextOpenOver(match.currentState),
   };
 }
 
@@ -51,7 +54,7 @@ export function matchRoutes({ matches, guards }) {
       .lean();
     res.json({ balls });
   });
-    
+      router.use("/:id/predictions", predictionRoutes({ guards }));
       router.post(
         "/:id/simulate",
         guards.requireUser,
